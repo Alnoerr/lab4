@@ -37,11 +37,11 @@ public class NotificationController {
     }
 
     @PutMapping("/{id}")
-    public NotificationDto updateNotification(@PathVariable Long id,
-                                              @RequestBody @Valid
-                                              NotificationDto request) {
-        Notification response = notificationService.updateNotification(id,
-                request);
+    public NotificationDto updateNotification(
+            @PathVariable Long id,
+            @RequestBody @Valid NotificationDto request
+    ) {
+        Notification response = notificationService.updateNotification(id, request);
         return mapToDto(response);
     }
 
@@ -52,40 +52,44 @@ public class NotificationController {
     }
 
     @GetMapping("/status/{status}")
-    public List<NotificationDto> getByStatus(@PathVariable
-                                             NotificationStatus status) {
+    public List<NotificationDto> getByStatus(
+            @PathVariable
+            NotificationStatus status
+    ) {
         return notificationService.getNotificationsByStatus(status).stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
     @GetMapping("/channel/{channel}")
-    public List<NotificationDto> getByChannel(@PathVariable
-                                              NotificationChannel channel) {
+    public List<NotificationDto> getByChannel(@PathVariable NotificationChannel channel) {
         return notificationService.getNotificationsByChannel(channel).stream()
                         .map(this::mapToDto)
                         .toList();
     }
 
     @GetMapping("/recipient/{recipientId}")
-    public List<NotificationDto> getByRecipientId(@PathVariable Long
-                                                          recipientId) {
+    public List<NotificationDto> getByRecipientId(@PathVariable Long recipientId) {
         return notificationService.getNotificationsByRecipientId(recipientId).stream()
                         .map(this::mapToDto)
                         .toList();
     }
 
     @GetMapping("/status/{status}/channel/{channel}")
-    public List<NotificationDto> getByStatusAndChannel(@PathVariable NotificationStatus status,
-                                                       @PathVariable NotificationChannel channel) {
+    public List<NotificationDto> getByStatusAndChannel(
+            @PathVariable NotificationStatus status,
+            @PathVariable NotificationChannel channel
+    ) {
         return notificationService.getNotificationsByStatusAndChannel(status, channel).stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
     @GetMapping("/recipient/{recipientId}/status/{status}")
-    public List<NotificationDto> getByRecipientIdAndStatus(@PathVariable Long recipientId,
-                                                           @PathVariable NotificationStatus status) {
+    public List<NotificationDto> getByRecipientIdAndStatus(
+            @PathVariable Long recipientId,
+            @PathVariable NotificationStatus status
+    ) {
         return notificationService.getNotificationsByRecipientIdAndStatus(recipientId, status).stream()
                 .map(this::mapToDto)
                 .toList();
