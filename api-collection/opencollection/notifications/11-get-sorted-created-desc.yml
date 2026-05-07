@@ -1,0 +1,17 @@
+info:
+  name: Get Notifications Sorted By Created Desc
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{baseUrl}}/notifications/sorted/createdAt-desc"
+  headers:
+    - name: Authorization
+      value: "Bearer {{userToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

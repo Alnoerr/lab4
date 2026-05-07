@@ -1,0 +1,24 @@
+info:
+  name: Spring Lab 5 API
+  type: collection
+  version: "0.1"
+
+variables:
+  - name: baseUrl
+    value: "http://localhost:8080"
+  - name: userEmail
+    value: "lab-user@example.com"
+  - name: adminEmail
+    value: "lab-admin@example.com"
+  - name: createdUserEmail
+    value: "lab-created-user@example.com"
+  - name: password
+    value: "qwerty123"
+  - name: userToken
+    value: "PASTE_USER_JWT_HERE"
+  - name: adminToken
+    value: "PASTE_ADMIN_JWT_HERE"
+  - name: userId
+    value: "1"
+  - name: notificationId
+    value: "1"

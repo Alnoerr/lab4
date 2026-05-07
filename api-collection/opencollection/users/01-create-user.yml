@@ -1,0 +1,30 @@
+info:
+  name: Create User
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users/add"
+  headers:
+    - name: Authorization
+      value: "Bearer {{adminToken}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Created From Collection",
+        "email": "{{createdUserEmail}}",
+        "password": "{{password}}",
+        "phone": "+79990000001",
+        "deviceToken": "device-token-1",
+        "telegramChatId": "telegram-chat-1"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

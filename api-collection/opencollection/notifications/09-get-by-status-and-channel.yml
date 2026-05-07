@@ -1,0 +1,17 @@
+info:
+  name: Get Notifications By Status And Channel
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{baseUrl}}/notifications/status/SENT/channel/EMAIL"
+  headers:
+    - name: Authorization
+      value: "Bearer {{userToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

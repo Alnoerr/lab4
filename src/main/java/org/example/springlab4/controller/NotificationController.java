@@ -110,6 +110,7 @@ public class NotificationController {
 
     private NotificationDto mapToDto(Notification response) {
         return NotificationDto.builder()
+                .id(response.getId())
                 .title(response.getTitle())
                 .message(response.getMessage())
                 .channel(response.getChannel())

@@ -1,0 +1,28 @@
+info:
+  name: Create Notification
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/notifications/add"
+  headers:
+    - name: Authorization
+      value: "Bearer {{userToken}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Lab notification",
+        "message": "Created from OpenCollection",
+        "channel": "EMAIL",
+        "recipientId": {{userId}}
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,17 @@
+info:
+  name: Admin Ping As User Forbidden
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/admin/ping"
+  headers:
+    - name: Authorization
+      value: "Bearer {{userToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

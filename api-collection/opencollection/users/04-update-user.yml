@@ -1,0 +1,29 @@
+info:
+  name: Update User
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/users/{{userId}}"
+  headers:
+    - name: Authorization
+      value: "Bearer {{adminToken}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Updated From Collection",
+        "email": "{{createdUserEmail}}",
+        "phone": "+79990000002",
+        "deviceToken": "device-token-2",
+        "telegramChatId": "telegram-chat-2"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

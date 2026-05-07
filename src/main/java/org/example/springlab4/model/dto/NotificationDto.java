@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class NotificationDto {
+    private Long id;
     @NotBlank(message = "Заголовок не должен быть пустым")
     private String title;
     @NotBlank(message = "Текст сообщения не должен быть пустым")

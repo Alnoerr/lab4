@@ -1,0 +1,17 @@
+info:
+  name: Delete Notification
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/notifications/{{notificationId}}"
+  headers:
+    - name: Authorization
+      value: "Bearer {{userToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

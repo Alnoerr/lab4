@@ -1,0 +1,29 @@
+info:
+  name: Update Notification
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/notifications/{{notificationId}}"
+  headers:
+    - name: Authorization
+      value: "Bearer {{userToken}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Updated notification",
+        "message": "Updated from OpenCollection",
+        "channel": "EMAIL",
+        "status": "CREATED",
+        "recipientId": {{userId}}
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

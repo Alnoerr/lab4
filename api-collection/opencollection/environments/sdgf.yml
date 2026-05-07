@@ -1,0 +1,6 @@
+name: sdgf
+variables:
+  - name: baseUrl
+    value: http://localhost:8080
+  - name: userToken
+    value: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJpdmFuQGV4YW1wbGUuY29tIiwiaWF0IjoxNzc4MTQ3MDcyLCJleHAiOjE3NzgxNTA2NzJ9.-Gp0UsdyWW6RDcLxFrdczRrwf_h_a2ZZEoCbXXsklz4

@@ -1,5 +1,6 @@
 package org.example.springlab4.model.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -14,6 +15,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserDto {
+    private Long id;
     @NotBlank(message = "Имя не должно быть пустым")
     @Size(max = 100, message = "Имя не должно быть длиннее 100 символов")
     private String name;
@@ -24,6 +26,9 @@ public class UserDto {
             message = "Email не соответствует требуемому шаблону"
     )
     private String email;
+    @Size(min = 6, message = "Пароль должен содержать не менее 6 символов")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String password;
     @Pattern(
             regexp = "^\\+?[0-9]{10,15}$",
             message = "Телефон должен содержать от 10 до 15 цифр и может начинаться с +"
